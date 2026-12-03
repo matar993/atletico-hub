@@ -1,0 +1,9 @@
+# Autonomy and interoperability
+
+Each service-owning group owns its business rules, source data, persistence model, schema migrations, tests, and service contracts. It selects its language, framework, and database, then releases a Docker image for the service. A central operations group deploys the images and manages service runtimes and databases, including database deployment, backups, updates, and monitoring.
+
+Services must not read or write another service's database directly. The web frontend calls an API proxy over HTTP/REST with JSON. The proxy translates these calls into RPC contracts over a message broker and queues, waits for request-reply responses, and returns results, timeouts, or errors to the frontend. Services do not expose REST APIs. The frontend calls the proxy for each service and composes the responses for the dashboard. Additional asynchronous messages are used only where a workflow requires them. Each service remains the authority for its own data; other services keep only the projections or references they need.
+
+Cross-service rules need explicit consistency decisions. Team assignment is confirmed only after checking current membership eligibility, including a parent's current card for a minor; if the membership service is unavailable, the assignment is not completed. A service boundary cannot make these rules disappear. Other workflows still need decisions about which service validates each rule and whether temporarily stale projections are acceptable.
+
+Atletico Hub is the product-level authority for fixture schedules, manually corrected scores, and source provenance; the future service boundary that owns these records remains to be defined. The target dashboard is authenticated and scopes call-ups, attendance, and personal information by account or team; no public dashboard feed is part of the target.
