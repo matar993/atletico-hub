@@ -3,7 +3,7 @@
 How to configure, start and develop the app locally.
 
 > **Source**: `Makefile`, `compose.yaml`, `.githooks/pre-commit`, `.github/workflows/ci.yml`, `backend/docker-entrypoint.sh`, `backend/alembic.ini`
-> **Last update**: 2026-11-16 · **Scope**: local stack, commands, checks, worktrees, migrations, dependencies · **Markers**: none
+> **Last update**: 2026-12-03 · **Scope**: local stack, commands, checks, worktrees, migrations, dependencies · **Markers**: none
 
 ## Prerequisites
 
@@ -35,9 +35,11 @@ git config --global core.symlinks true
 make up   # builds and starts Postgres, API and web app
 ```
 
-- Web app: http://127.0.0.1:3200
+- Web app: `http://<host-address>:3200` (on the development machine, `http://127.0.0.1:3200`)
 - API: http://127.0.0.1:8200 (`/docs`, `/health`); the web app reaches it under `/api` ([ADR-0004](../../architecture/adr/0004-web-app-ships-as-its-own-image-and-reaches-the-api-under-api.md))
 - Postgres: `127.0.0.1:5434`
+
+The development UI port is published on all host interfaces. Use the host firewall and LAN network policy to control access from other devices.
 
 Other stack commands:
 

@@ -3,7 +3,7 @@
 How to set up and develop the app.
 
 > **Source**: the code of this repository
-> **Last update**: 2026-11-20 · **Scope**: setup, local development, commands and checks, database migrations, web app UI · **Markers**: none
+> **Last update**: 2026-12-03 · **Scope**: setup, local development, commands and checks, database migrations, web app UI · **Markers**: none
 
 | Node | When to read it |
 |---|---|

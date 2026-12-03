@@ -60,7 +60,7 @@ services:
         fi
         exec npm run dev
     ports:
-      - "127.0.0.1:3200:3200"
+      - "3200:3200"
     volumes:
       - ./frontend:/app
       - ui-node-modules:/app/node_modules
