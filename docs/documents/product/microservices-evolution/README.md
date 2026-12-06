@@ -4,7 +4,7 @@ Analysis of a gradual path from the current application to independently owned s
 
 > **Source**: product owner's direction; current repository architecture; multisport product analysis
 > **Owner**: TBD
-> **Last update**: 2026-12-03
+> **Last update**: 2026-12-04
 > **Scope**: target service autonomy, candidate boundaries, migration path, and operating costs
 > **Markers**: TO REVIEW
 

@@ -6,12 +6,12 @@ Product analysis of the exercise library and team training sessions.
 
 - Coaches can add PDF files describing exercises to the library.
 - Coaches may use their own document format and style; the application does not require a shared template.
-- Exercises in the library can be shared at sports-area level.
+- The coach who added an exercise can share and delete it at sports-area level, edit the shared original, and integrate proposed changes from other coaches. Those coaches can reuse it, copy it into their own library, or submit a pull request with changes. Edits create new versions; existing sessions keep their selected version, and removing an exercise from the area library prevents new uses without affecting existing sessions.
 
 ## Training sessions
 
 - The application allows a team to create a training session with a total duration, such as two hours.
-- The total duration can be divided into time slots.
+- The total duration is divided into time slots; the coach enters each slot's duration in minutes, and the slot durations must sum to the session total.
 - Each slot has a title, an optional description, and may include an exercise from the library.
 - A session can exist and be edited without a calendar event, or it can link to a calendar activity of kind training.
 - Each team has a dedicated training area.

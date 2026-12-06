@@ -4,7 +4,7 @@ High-level product and domain analysis for Atletico Hub as a multisport associat
 
 > **Source**: user-defined product goals; current implementation and architecture documentation; `DashboardAtletico` repository
 > **Owner**: TBD
-> **Last update**: 2026-12-03
+> **Last update**: 2026-12-06
 > **Scope**: target product, domain concepts, capabilities, and unresolved questions
 > **Markers**: TBD
 

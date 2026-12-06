@@ -2,7 +2,7 @@
 
 Index of the documentation of Atletico Hub. Verified facts live in [../facts/](../facts/README.md).
 
-> **Last update**: 2026-12-03 · **Scope**: all documentation of this repository · **Markers**: none
+> **Last update**: 2026-12-04 · **Scope**: all documentation of this repository · **Markers**: none
 
 | Folder | Contents | Read when |
 |---|---|---|

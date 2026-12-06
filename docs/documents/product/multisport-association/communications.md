@@ -4,42 +4,34 @@ Product analysis of internal and external communication for Atletico Hub.
 
 ## Current situation
 
-Internal communication currently uses WhatsApp groups: one for each team, one for each sports area, and many additional groups. This fragmentation is inefficient, and some WhatsApp groups will need to remain.
+Internal communication currently uses WhatsApp groups: one for each team, one for each sports area, and many additional groups. This fragmentation is inefficient.
 
 External communication includes member mailing lists for weekly match calendars, assemblies, and institutional notices, plus the association's Facebook and Instagram channels.
 
 The current app's Notifications page is a placeholder; the Home overview uses sample content.
 
-## Internal communication proposals
+## Internal communication decision
 
-These are proposals for discussion, not product decisions.
+The app is the official channel for scoped announcements to the association, sports areas, teams, and extra-team groups. In-app group conversations are not part of the selected model.
 
-### Recommended starting point: app as the official communication hub
+- Link relevant announcements to calendar events. Announcements are one-way, are moderated by scope owners, and stay in history after archival; the app notifies the scoped audience only when an announcement is published. See [UC-026](use-cases/UC-026-coordinate-internal-communication.md) for details.
+- Retain all existing WhatsApp groups, including team, area, and additional groups, for informal or rapid coordination. The responsible scope may decide to close a group later.
+- Association administrators, area managers, `squad-managers`, and group coordinators publish directly within their respective scopes, without separate approval; see [UC-026](use-cases/UC-026-coordinate-internal-communication.md).
 
-- Add scoped announcements for the association, sports areas, teams, and extra-team groups.
-- Link relevant announcements to calendar events and deliver them through in-app notifications.
-- Keep WhatsApp groups that still serve a purpose, especially for informal or rapid coordination.
-- Use the app for official, searchable information without requiring every conversation to move out of WhatsApp.
+### Excluded from the app
 
-This reduces dependence on fragmented groups while allowing existing groups to remain. It does not attempt to replace full chat in the first step.
-
-### Alternative: in-app group conversations
-
-Provide conversations scoped to the association, area, team, or group, with targeted membership and message history. This could replace more WhatsApp groups, but requires higher user adoption and decisions about moderation, access, and message retention.
+Group conversations scoped to the association, area, team, or group, with targeted membership and message history, are not part of the selected model.
 
 ## External communication proposals
 
-- Maintain a member mailing list for weekly match calendars, assembly notices, and institutional communication.
-- Treat Facebook and Instagram as external publication channels. The app could prepare shared content and record links to published posts; direct publishing integration can be evaluated later.
-- Keep the member audience, message categories, publication permissions, email preferences, and opt-out rules to be defined.
+- Maintain an association-wide mailing list and separate team and area lists. Only current-season membership-card holders are eligible; association administrators maintain contact details. See [UC-027](use-cases/UC-027-send-member-communications.md).
+- For weekly match-calendar mail, prepare a draft automatically each week; an operator reviews and sends it. The draft's day and time remain TBD; see [UC-027](use-cases/UC-027-send-member-communications.md).
+- Association administrators can use AI and publish across association scopes; area managers and `squad-managers` can use AI and publish only within their own scopes, without administrative review. This applies to AI-generated and non-AI content; AI-generated content requires human approval, while other content needs no separate approval. Posts may cover association news, events, sports updates, and promotional or awareness campaigns; links to relevant calendar events are optional. An AI agent checks social guidelines and blocks non-compliant content until corrected and checked again. The app does not store post links, and AI agents cannot publish autonomously. See [UC-028](use-cases/UC-028-publish-social-communication.md).
+- Association administrators can send to all member mailing lists; area managers and `squad-managers` can send only within their own scope. The app uses a provider to be selected; members manage preferences and unsubscribe by category. See [UC-027](use-cases/UC-027-send-member-communications.md).
 
 ## Decisions to resolve
 
-- Which internal communication should use app announcements, and which WhatsApp groups should remain?
-- Should internal app communication support replies or only announcements?
-- Who may create and approve messages for association, area, team, and group audiences?
-- How should member email lists be segmented, and how often should calendar messages be sent?
-- Should Facebook and Instagram posts be prepared manually or published through an integration?
+- Which day and time should the weekly match-calendar draft be prepared?
 
 ## Sources
 
