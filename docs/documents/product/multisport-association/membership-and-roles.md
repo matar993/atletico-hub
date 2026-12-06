@@ -2,6 +2,8 @@
 
 The product distinguishes a person's association membership, participation in teams, and application account.
 
+For the consolidated mapping of application permissions by profile and scope, see the [application permission matrix](application-permission-matrix.md).
+
 ## People and roles
 
 - A **member** has an association membership card for the current sports season. A member may have no team role and no application account.

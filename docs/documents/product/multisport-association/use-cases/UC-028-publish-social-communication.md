@@ -11,7 +11,7 @@ actor AreaManager("A-008: Sports-area coordinator")
 actor Facebook("A-014: Facebook")
 actor Instagram("A-015: Instagram")
 systemBoundary app["Atletico Hub"]
-  PublishSocialCommunication("UC-028: Publish social communication (proposal)")
+  PublishSocialCommunication("UC-028: Publish social communication")
   PrepareSocialContent("Prepare social content")
   SuggestPostIdeas("Suggest social post ideas with AI")
   DraftPost("Draft a social post with AI")
@@ -46,7 +46,7 @@ PlanCampaign ..> : extend PrepareSocialContent
 ReviewAIContent ..> : extend PublishSocialCommunication
 ```
 
-> **Status**: Association administrators may use AI and publish across association social content. Area managers and `squad-manager` users may use AI and publish only within their own scopes, without administrative review. An AI agent checks social guidelines and blocks non-compliant content until it is corrected and passes another check. A human publisher must approve AI-generated content and start publication; AI cannot publish autonomously. Post-link tracking is excluded.
+> **Status**: The use case and its permission rules are selected. Association administrators may use AI and publish across association social content. Area managers and `squad-manager` users may use AI and publish only within their own scopes, without administrative review. An AI agent checks social guidelines and blocks non-compliant content until it is corrected and passes another check. A human publisher must approve AI-generated content and start publication; AI cannot publish autonomously. Post-link tracking is excluded.
 
 ## Goal
 

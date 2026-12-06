@@ -56,6 +56,8 @@ Grant a system user application permissions for a team, sports area, extra-team 
 
 ## Business rules
 
+- The association administrator profile is `association-admin`, the sports-area manager profile is `area-manager`, and the extra-team group coordinator profile is `group-coordinator`.
+- At association scope, the `association-admin` assigns the `fixture-import-operator` profile for imported match-data review and editing; see [UC-020: Maintain match events and results](UC-020-maintain-match-events-and-results.md).
 - A `squad-manager` assigned to a team enrolls participants in its sports-season roster and assigns team roles through [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md).
 - For team scope, only a `squad-manager` assigned to that team assigns team-scoped application permission profiles to system users associated with the team.
 - The team-scoped `fixture-editor` profile permits an assigned coach to create or edit fixture drafts for that team; the assigned `squad-manager` grants it.

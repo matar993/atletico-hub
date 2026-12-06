@@ -16,6 +16,7 @@ The current application is a React web app, a FastAPI API, and a PostgreSQL data
 |---|---|
 | [Dashboard and authenticated Home](dashboard-and-home.md) | You need the current dashboard context or the target signed-in Home |
 | [Membership and roles](membership-and-roles.md) | You need membership, cards, accounts, or team roles |
+| [Application permission matrix](application-permission-matrix.md) | You need permissions by application profile, role, or scope |
 | [Teams and sports areas](teams-and-sports-areas.md) | You need areas, teams, seasons, registrations, or sports-space coordination |
 | [Cash management](cash-management.md) | You need team, area, or central budgets and cash records |
 | [Activities and participation](activities-and-participation.md) | You need calendar, match call-up, attendance, or assembly behavior |

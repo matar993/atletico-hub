@@ -67,14 +67,14 @@ Turn fixture information into team-calendar match events and keep match results 
 1. Fixture data is surfaced by DashboardAtletico.
 2. The system checks whether the fixture's source team is mapped to a team in Atletico Hub.
 3. If mapped, the system automatically creates a draft match event associated with that team.
-4. If not mapped, the system creates an unassigned draft event and flags it for operator review.
-5. For an unassigned event, the operator maps the source team and assigns the event to the corresponding team.
+4. If not mapped, the system creates an unassigned draft event and flags it for review by a user with the `fixture-import-operator` profile.
+5. For an unassigned event, a user with the `fixture-import-operator` profile maps the source team and assigns the event to the corresponding team.
 6. An association administrator confirms each mapped draft and publishes it to the team's calendar.
 7. The match event carries its result.
 8. A separate job imports results and matches each result to a match event.
 9. If exactly one event matches, the system applies the imported result unless it conflicts with a manually corrected field.
-10. If no unique event matches, the system does not apply the result and flags the record for operator review.
-11. An operator can review and manually edit data acquired through scraping, including the result; manual fixture changes remain drafts until an association administrator confirms them.
+10. If no unique event matches, the system does not apply the result and flags the record for review by a user with the `fixture-import-operator` profile.
+11. A user with the `fixture-import-operator` profile can review and manually edit data acquired through scraping, including the result; manual fixture changes remain drafts until an association administrator confirms them.
 
 ## Fixture information
 
@@ -82,12 +82,13 @@ The source fixture may include the team, competition or category, date and time,
 
 ## Team mapping
 
-- An operator maps each source team to its corresponding Atletico Hub team once.
+- A user with the `fixture-import-operator` profile maps each source team to its corresponding Atletico Hub team once.
 - The system reuses that mapping for all fixtures from the source team and creates each match event as a draft associated with the mapped team.
-- If no mapping exists, the system creates an unassigned draft event for operator review; the operator can map the source team and assign the event to the corresponding team.
+- If no mapping exists, the system creates an unassigned draft event for review by a user with the `fixture-import-operator` profile; that user can map the source team and assign the event to the corresponding team.
 
 ## Manual fixture workflow
 
+- The association-scoped `fixture-import-operator` profile permits source-team mapping and review or editing of imported fixture and result data. An `association-admin` assigns this profile; it does not permit confirming or publishing drafts or correcting standings.
 - A coach with the team-scoped `fixture-editor` profile can create or edit fixture data for that team. The assigned `squad-manager` assigns this profile to the coach.
 - The `squad-manager` profile itself permits its holder to create or edit fixture data for the assigned team.
 - An association administrator uses existing association-scoped permissions to manage fixtures for any team, confirm drafts, and manually correct standings.
@@ -106,17 +107,17 @@ The source fixture may include the team, competition or category, date and time,
 
 - The system matches an imported result by source fixture ID when available.
 - If no source fixture ID is available, the system uses an exact match on mapped team, competition or category, date and time, home and away teams, and round or leg.
-- The system applies a result only when exactly one match event is found. Unmatched or ambiguous results are not applied and are sent for operator review; new fixture records continue to create events automatically.
-- A manually corrected field is protected from later imports. If an imported value differs, the manual value is retained and the difference is sent for operator review.
+- The system applies a result only when exactly one match event is found. Unmatched or ambiguous results are not applied and are sent for review by a user with the `fixture-import-operator` profile; new fixture records continue to create events automatically.
+- A manually corrected field is protected from later imports. If an imported value differs, the manual value is retained and the difference is sent for review by a user with the `fixture-import-operator` profile.
 
 ## Alternative flow
 
-- An operator corrects scraped competition data manually instead of accepting the imported value unchanged.
+- A user with the `fixture-import-operator` profile corrects scraped competition data manually instead of accepting the imported value unchanged.
 
 ## Constraints
 
 - Fixture events are created automatically from surfaced fixture data as drafts; an association administrator confirms them before calendar publication.
-- An operator can manually edit data acquired through scraping.
+- A user with the `fixture-import-operator` profile can manually edit data acquired through scraping.
 - Atletico Hub is authoritative for fixture schedules, manually corrected scores, and result provenance.
 - Changes to schedules, results, and standings do not belong in the consultation-only Home.
 

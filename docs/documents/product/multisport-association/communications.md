@@ -22,7 +22,7 @@ The app is the official channel for scoped announcements to the association, spo
 
 Group conversations scoped to the association, area, team, or group, with targeted membership and message history, are not part of the selected model.
 
-## External communication proposals
+## External communication
 
 - Maintain an association-wide mailing list and separate team and area lists. Only current-season membership-card holders are eligible; association administrators maintain contact details. See [UC-027](use-cases/UC-027-send-member-communications.md).
 - For weekly match-calendar mail, prepare a draft automatically each week; an operator reviews and sends it. The draft's day and time remain TBD; see [UC-027](use-cases/UC-027-send-member-communications.md).
@@ -32,6 +32,8 @@ Group conversations scoped to the association, area, team, or group, with target
 ## Decisions to resolve
 
 - Which day and time should the weekly match-calendar draft be prepared?
+- Which email delivery provider should the app use?
+- What are the association's social-publishing guidelines, and who maintains them?
 
 ## Sources
 

@@ -11,7 +11,7 @@ actor TeamManager("A-003: Signed-in application user with squad-manager profile"
 actor AreaManager("A-008: Sports-area coordinator")
 actor EmailProvider("A-013: Email delivery provider (TBD)")
 systemBoundary app["Atletico Hub"]
-  SendMemberCommunication("UC-027: Send member communications (proposal)")
+  SendMemberCommunication("UC-027: Send member communications")
   SendWeeklyCalendar("Send weekly match-calendar email")
   SendOtherNotice("Send assembly or institutional email")
   ReviewCommunication("Review communication")
@@ -38,7 +38,7 @@ SendWeeklyCalendar ..> : include PrepareWeeklyDraft
 UnsubscribeCategory ..> : extend ManagePreferences
 ```
 
-> **Status**: The app sends reviewed messages through an email provider; provider selection and other delivery details remain TBD.
+> **Status**: The use case and its permission rules are selected. The app sends reviewed messages through an email provider; provider selection and delivery details remain `TBD`.
 
 ## Goal
 

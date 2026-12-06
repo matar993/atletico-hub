@@ -1,6 +1,6 @@
 # Product use cases
 
-Exhaustive inventory of use cases currently represented in the product analysis. It does not claim to cover future features that have not yet been discussed. Confirmed product flows are distinguished from communication proposals; unresolved behavior and permissions are marked `TBD`.
+Exhaustive inventory of use cases currently represented in the product analysis. It does not claim to cover future features that have not yet been discussed. Selected behavior is recorded in the use cases; unresolved behavior and permissions are marked `TBD`.
 
 > **Source**: user-defined product goals and linked domain analysis
 > **Owner**: TBD
@@ -37,7 +37,7 @@ Domain roles may coexist on one person: athlete, manager, and coach can be held 
 
 ## Complete use-case diagrams
 
-The map is split into disjoint domain groups for readability and shows only the 28 macro use cases, one per UC code. It omits sub-cases and use-case-to-use-case relationships; consult each use-case page and the table below for detailed flows and dependencies. Communication cases remain proposals.
+The map is split into disjoint domain groups for readability and shows only the 28 macro use cases, one per UC code. It omits sub-cases and use-case-to-use-case relationships; consult each use-case page and the table below for detailed flows and dependencies.
 
 ### Membership and app access (UC-001 to UC-007)
 
@@ -213,7 +213,7 @@ A008 -- ManageCash
 A001 -- AllocateBudget
 ```
 
-### Communication proposals (UC-026 to UC-028)
+### Communication flows (UC-026 to UC-028)
 
 ```mermaid
 usecase-beta
@@ -227,9 +227,9 @@ actor A013("A-013: Email delivery provider (TBD)")
 actor A014("A-014: Facebook")
 actor A015("A-015: Instagram")
 systemBoundary app["Atletico Hub"]
-  CoordinateCommunication("UC-026: Coordinate internal communication (proposal)")
-  SendMemberCommunication("UC-027: Send member communications (proposal)")
-  PublishSocialCommunication("UC-028: Publish social communication (proposal)")
+  CoordinateCommunication("UC-026: Coordinate internal communication")
+  SendMemberCommunication("UC-027: Send member communications")
+  PublishSocialCommunication("UC-028: Publish social communication")
 end
 A001 -- CoordinateCommunication
 A003 -- CoordinateCommunication
@@ -278,7 +278,7 @@ A015 -- PublishSocialCommunication
 | [UC-027: Send member communications](UC-027-send-member-communications.md) | — | You need email flows, sender scopes, mailing lists, or preferences |
 | [UC-028: Publish social communication](UC-028-publish-social-communication.md) | — | You need AI-assisted posts, content types, event links, or social permissions |
 
-Communication cases remain proposals where permission and workflow choices are open in [Communications](../communications.md). For UC-026, the selected channel is scoped app announcements only; in-app conversations are out of scope.
+UC-026 to UC-028 document selected communication flows. For UC-026, the selected channel is scoped app announcements only; in-app conversations are out of scope. The email provider and weekly draft timing in UC-027, and the social-publishing guidelines in UC-028, remain `TBD`; see [Communications](../communications.md).
 
 ## Coverage of the product analysis
 
@@ -290,7 +290,7 @@ Communication cases remain proposals where permission and workflow choices are o
 | [Cash management](../cash-management.md) | [UC-023: Allocate sports-season budgets](UC-023-allocate-sports-season-budgets.md), [UC-022: manage area and team cash](UC-022-manage-area-and-team-cash.md) |
 | [Activities and participation](../activities-and-participation.md) | [UC-012: Consult calendars](UC-012-consult-calendars.md), [UC-013: create a non-match activity](UC-013-create-calendar-activity.md), [UC-014: manage extra-team groups](UC-014-manage-extra-team-groups.md), [UC-017: record training attendance](UC-017-record-training-attendance.md), [UC-018: record general-activity attendance](UC-018-record-general-activity-attendance.md), [UC-019: create match call-ups](UC-019-create-match-call-ups.md), [UC-020: maintain match events and results](UC-020-maintain-match-events-and-results.md), [UC-021: manage Stacce turns](UC-021-manage-stacce-turns.md), [UC-024: record an assembly or meeting](UC-024-record-assembly-or-meeting.md) |
 | [Training sessions](../training.md) | [UC-015: Prepare a training session](UC-015-prepare-training-session.md), [UC-016: share an exercise with an area](UC-016-share-exercise-with-area.md), [UC-017: record training attendance](UC-017-record-training-attendance.md) |
-| [Communications](../communications.md) | [UC-026: Coordinate internal communication](UC-026-coordinate-internal-communication.md), [UC-027: send member communications](UC-027-send-member-communications.md), [UC-028: publish social communication](UC-028-publish-social-communication.md). These are proposals, not approved app behavior. |
+| [Communications](../communications.md) | [UC-026: Coordinate internal communication](UC-026-coordinate-internal-communication.md), [UC-027: send member communications](UC-027-send-member-communications.md), [UC-028: publish social communication](UC-028-publish-social-communication.md). These selected flows retain unresolved provider, timing, and guideline details. |
 | [Product boundaries](../product-boundaries.md) | Constraints are included in [UC-010: team-assignment eligibility](UC-010-check-team-assignment-eligibility.md), [UC-001: membership-card issuance](UC-001-issue-seasonal-membership-card.md), [UC-007: permission-profile assignment](UC-007-assign-permission-profile.md), [UC-011: team enrollment](UC-011-enroll-athlete-in-team-season.md), and [UC-020: match-data maintenance](UC-020-maintain-match-events-and-results.md); no separate user goal is specified for the remaining architecture and integration boundaries. |
 
 [Microservices evolution](../../microservices-evolution/README.md) defines architecture and service-ownership constraints rather than additional product user goals. These constraints do not create standalone use cases.
