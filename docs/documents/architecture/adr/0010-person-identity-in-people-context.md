@@ -10,7 +10,7 @@ Atletico Hub currently runs as a modular monolith; ADR-0009 proposes DDD and inc
 
 ## Decision
 
-In the future target model, People owns stable Person identities, current anagraphical data and its change history, and communication contacts. Identity owns accounts, login email, and `ScopeAssociation` records; login email is not copied automatically to People communication contacts. Membership owns optional member-register entries, codice fiscale, register status, cards, and membership and season history. Invitations reference PersonId when known or create a Person on acceptance. People is a bounded context, not a deployment decision.
+In the future target model, People owns stable Person identities, current anagraphical data and its change history, and communication contacts. Identity owns accounts, login email, and `ScopeAssociation` records; login email is not copied automatically to People communication contacts. Membership owns optional member-register entries, codice fiscale, register status, cards, and membership and season history. Invitations reference PersonId when known or create a Person on acceptance. A manual merge is blocked until Identity resolves duplicate accounts, Membership resolves duplicate register entries, and Sports organization resolves duplicate roster entries for the same team and season. People then publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`; Identity, Membership, Sports organization, Finance, and Participation update their references, preserve their histories, and confirm completion to People. People is a bounded context, not a deployment decision.
 
 ## Alternatives Considered
 
@@ -33,8 +33,9 @@ In the future target model, People owns stable Person identities, current anagra
 ### Negative
 - Contexts must maintain references to PersonId across domain boundaries.
 - Invitations or register entries without a known PersonId require explicit Person selection or creation rather than automatic matching.
+- A merge can remain blocked until conflicting account, register, or roster records are resolved; each affected context must apply and confirm the `PersonMerged` event.
 
 ### Risks
 - Invitations or register entries without a known PersonId can result in duplicate Person records.
-- An association administrator verifies a suspected duplicate and requests a manual merge in People; People retains a canonical PersonId, redirects references, and preserves histories.
+- An association administrator verifies a suspected duplicate and coordinates pre-merge conflict resolution with the owning contexts. People retains a canonical PersonId and tracks confirmations that each affected context has redirected its references and preserved its histories.
 - Use PersonId when it is known; do not infer identity from name, email, or codice fiscale.

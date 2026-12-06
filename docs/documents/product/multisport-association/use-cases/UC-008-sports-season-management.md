@@ -37,7 +37,7 @@ Allow an association administrator to explicitly open or close the single sports
 1. The association administrator selects the active association-wide sports season.
 2. The administrator explicitly closes the season, marking the end of activities for the whole association.
 3. Closing a season does not automatically open another one.
-4. Closing the season expires all team `ScopeAssociation` records. An assigned `squad-manager` or association administrator renews any association needed for the next season; enrolling a participant ensures their team association under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md).
+4. Closing the season expires team `ScopeAssociation` records for accounts without an active team-scoped staff profile. Associations remain active for accounts with `squad-manager`, `fixture-editor`, or `training-attendance-staff`; an assigned `squad-manager` or association administrator revokes the association when the last such profile is removed and no other valid reason for team access remains. Enrolling a participant ensures their team association under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md).
 
 ## Open a season
 
@@ -51,5 +51,5 @@ Allow an association administrator to explicitly open or close the single sports
 - Applicable federation registrations must be renewed for the new season.
 - The sports season is shared by all sports areas and teams; the association administrator opens or closes it once for the whole association.
 - Opening and closing are explicit administrator actions, not automatic or driven by calendar dates.
-- Closing the season expires team scope access; it does not automatically renew team associations for the next season.
+- Closing the season expires team scope access for accounts without an active team-scoped staff profile; it does not automatically renew other team associations for the next season.
 

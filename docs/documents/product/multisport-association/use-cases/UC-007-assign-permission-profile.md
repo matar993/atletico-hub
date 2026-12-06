@@ -68,6 +68,7 @@ Grant a system user application permissions for a team, sports area, extra-team 
 - During team creation, a sports-area manager or association administrator assigns at least one `squad-manager`; they may assign the profile to themselves.
 - After team creation, a user with the `squad-manager` profile can promote any system user associated with that team to `squad-manager`.
 - A user with the `squad-manager` profile can demote or remove another `squad-manager` in that team, provided at least one `squad-manager` remains.
+- When the last team-scoped staff profile is removed and the account has no other valid reason for team access, the assigned `squad-manager` or an association administrator revokes its team `ScopeAssociation`.
 - For sports-area scope, the sports-area manager manages area membership and assigns area-scoped permissions.
 - A sports-area manager may request central funding for that area; an association administrator decides the request, as described in [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md).
 - A sports-area manager records cash activity and executed-transfer entries and prepares or manages the statement for that area, as described in [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md).

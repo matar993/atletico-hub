@@ -77,7 +77,7 @@ Send members weekly match-calendar information, assembly notices, and other inst
 - The association maintains a general mailing list and separate lists for teams and sports areas.
 - Only people with a membership card valid for the current sports season are eligible recipients.
 - A recipient of an area mailing list must also have an account associated with that area scope.
-- A recipient of a team mailing list must have an account associated with that team's scope; roster enrollment alone does not add someone to the list. A linked parent or tutor of an active rostered minor may receive the team's email as a communication proxy without their own team `ScopeAssociation`, provided they hold their own current-season membership card.
+- A recipient of a team mailing list must have an account associated with that team's scope; roster enrollment alone does not add someone to the list. A linked parent or tutor of an active rostered minor on any team may receive the team's email as a communication proxy without their own team `ScopeAssociation`, provided they hold their own current-season membership card.
 - Association administrators maintain mailing contact details in People. These communication contacts are separate from Identity's account email, which is not copied automatically. People report contact corrections to the association.
 
 ## Preferences and opt-out

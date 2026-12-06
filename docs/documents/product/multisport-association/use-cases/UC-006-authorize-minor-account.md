@@ -48,9 +48,9 @@ Allow a minor to use team athlete functions while linking the account to a respo
 
 ## Preconditions
 
-- The minor participates in a youth team.
+- The minor participates in a team.
 - The minor's account must link to a responsible adult: a parent or tutor when available, or a squad-manager who assumes responsibility when no parent or tutor exists.
-- A current-season parent or tutor “fuori di testa” card is normally required; the requirement may be waived. A previous-season card does not qualify. See [UC-001: Issue a seasonal membership card](UC-001-issue-seasonal-membership-card.md).
+- For a minor on a youth team, a current-season parent or tutor “fuori di testa” card is normally required; the requirement may be waived. A previous-season card does not qualify. See [UC-001: Issue a seasonal membership card](UC-001-issue-seasonal-membership-card.md).
 - Before youth-team enrollment, the minor's seasonal fee must be paid or recorded as free under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md), independently of the parent or tutor card requirement.
 
 ## Main flow
@@ -63,12 +63,12 @@ Allow a minor to use team athlete functions while linking the account to a respo
 
 ## Alternative flows
 
-- If no parent or tutor exists, a squad-manager assumes responsibility for the minor and is linked to the minor's account. The parent or tutor card requirement is waived.
-- If a parent or tutor cannot provide a current card, a squad-manager, association administrator, or sports-area member may waive the requirement. Recording a reason is optional.
+- If no parent or tutor exists, a squad-manager assumes responsibility for the minor and is linked to the minor's account. For a youth-team minor, the parent or tutor card requirement is waived.
+- If a parent or tutor cannot provide a current card for a youth-team minor, a squad-manager, association administrator, or sports-area member may waive the requirement. Recording a reason is optional.
 
 ## Constraints
 
 - The minor must always be linked to a responsible adult.
 - The responsible adult must renew the authorization each sports season.
-- While the minor has an active team-season roster entry, a linked parent or tutor account acts as a communication proxy for the minor's team: it receives call-up notifications and team mailing-list email without a team `ScopeAssociation`. This does not grant access to the team's private calendar or Stacce; team email still requires the adult's own current-season membership card.
-- Before team-season enrollment, the minor's seasonal fee must be paid or recorded as free under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md); this decision is independent of the parent or tutor card requirement.
+- While the minor has an active team-season roster entry, a linked parent or tutor account acts as a communication proxy for the minor's team, whether it is a youth or senior team: it receives call-up notifications and team mailing-list email without a team `ScopeAssociation`. This does not grant access to the team's private calendar or Stacce; team email still requires the adult's own current-season membership card.
+- Before youth-team enrollment, the minor's seasonal fee must be paid or recorded as free under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md); this decision is independent of the parent or tutor card requirement.

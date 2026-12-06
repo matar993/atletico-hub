@@ -54,7 +54,7 @@ Record each team's selected players for a specific match event and provide call-
 1. The coach or authorized user opens the team's match event.
 2. The user creates a call-up list for that match by selecting players from the team.
 3. The coach or authorized user confirms and publishes the call-up.
-4. The system notifies all active accounts with a team `ScopeAssociation` when the call-up is published. It also notifies the linked parents or tutors of active rostered minors on youth teams.
+4. The system notifies all active accounts with a team `ScopeAssociation` when the call-up is published. It also notifies the linked parents or tutors of active rostered minors on any team.
 5. If a player has a last-minute absence, the coach or authorized user may add or remove players until the match starts; the system sends the same notifications after each change.
 6. The team views each player's call-up total and frequency for a selected reporting period.
 7. The coach reviews the statistics when making call-up decisions.
@@ -67,7 +67,7 @@ Record each team's selected players for a specific match event and provide call-
 - The published call-up may be modified until the match starts; after the match starts, the player list is locked.
 - The system does not retain a history of changes to the call-up.
 - Publishing the call-up and each later change notify active accounts with an active team `ScopeAssociation`, whether or not each account holder is in the seasonal roster.
-- Parents or tutors linked to active rostered minors on youth teams receive call-up notifications through the communication proxy in [UC-006](UC-006-authorize-minor-account.md); they do not need a team `ScopeAssociation`.
+- Parents or tutors linked to active rostered minors on any team receive call-up notifications through the communication proxy in [UC-006](UC-006-authorize-minor-account.md); they do not need a team `ScopeAssociation`.
 
 ## Statistics
 
