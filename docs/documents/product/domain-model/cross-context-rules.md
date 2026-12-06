@@ -1,0 +1,45 @@
+# Cross-context rules
+
+References, projections, and workflows that span more than one bounded context. Contexts never read or write another context's data directly; they exchange stable identifiers or projections ([Autonomy and interoperability](../microservices-evolution/autonomy-and-interoperability.md)).
+
+## References
+
+| Identifier | Owner | Referenced by |
+|---|---|---|
+| `PersonId` | People | Identity (`Account`), Membership (`MemberRegisterEntry`), Sports organization (`RosterEntry`, `FederationRegistration`), Finance (`SourceReference`), Participation (attendance and call-up entries) |
+| Account | Identity | Activities (scope visibility), Communications (publisher, sender); other account references are `TBD` |
+| Team, area, season | Sports organization | Identity (scopes), Activities, Finance, Communications, Competition data (team mapping) |
+| Match event | Competition data | Activities (projection), Participation (call-ups) |
+| Training activity | Activities | Training (optional plan link), Participation (attendance) |
+
+## Projections
+
+- Activities keeps a read-only projection of published match events for calendar queries.
+- Participation keeps projections of active roster entries and team-scoped participant and staff profiles.
+- Communications resolves recipients from current-season cards (Membership), active scope associations and proxy links (Identity), and contacts (People).
+- Sports organization checks youth eligibility against current-season parent or tutor cards from Membership; if Membership is unavailable, enrollment is not completed ([UC-010](../multisport-association/use-cases/UC-010-check-team-assignment-eligibility.md)).
+
+## Season closure
+
+When an association administrator closes the sports season ([UC-008](../multisport-association/use-cases/UC-008-sports-season-management.md)):
+
+1. Identity expires team `ScopeAssociation` records, except for accounts with an active team-scoped staff profile.
+2. Participation ends training-attendance eligibility; participant profiles are not revoked.
+3. Unspent team and area budgets return to central cash as transfers ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)).
+
+## Person merge
+
+An association administrator verifies a suspected duplicate and requests a manual merge in People ([UC-002](../multisport-association/use-cases/UC-002-maintain-member-register.md)):
+
+1. The owning contexts resolve conflicts first. Identity resolves two accounts, Membership resolves two register entries, and Sports organization resolves duplicate entries for the same team and season.
+2. People keeps one canonical `PersonId` and publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`.
+3. Identity, Membership, Sports organization, Finance, and Participation redirect their references, keep their histories, and confirm to People.
+4. People marks the merge complete after every context confirms.
+
+## Open model questions
+
+- Whether a Person may have more than one account is not stated. The merge rule blocks two accounts on merged Persons, which implies at most one; the rule is `TBD`.
+- Which context owns `MinorAuthorization` is `TBD`; this model places it in Identity because it links accounts.
+- Whether Activities, Communications, and Training reference only accounts, or also `PersonId`, is `TBD`. A context that holds `PersonId` must also apply and confirm `PersonMerged`. Email preferences are the likely case.
+- Minors may enroll in senior teams, and senior teams take Stacce turns. Whether a minor with a team association may take part in Stacce is `TBD`.
+- Whether Stacce belongs in Activities or in a distinct context is `TBD`.
