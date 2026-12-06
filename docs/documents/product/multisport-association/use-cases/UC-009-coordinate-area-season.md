@@ -6,7 +6,7 @@
 usecase-beta
 direction LR
 actor Admin("A-001: Association administrator")
-actor Coordinator("A-008: Sports-area coordinator")
+actor Coordinator("A-008: Sports-area manager")
 actor AreaMember("A-011: Sports-area member")
 actor SquadManager("A-003: Signed-in user with squad-manager profile")
 systemBoundary app["Atletico Hub"]
@@ -67,7 +67,7 @@ Coordinate activities across senior and youth teams in one sports area during th
 
 - A-003: Signed-in application user with the `squad-manager` profile
 - A-001: Association administrator
-- A-008: Sports-area coordinator
+- A-008: Sports-area manager
 - A-011: Sports-area member
 
 ## Main flow
@@ -84,8 +84,8 @@ Coordinate activities across senior and youth teams in one sports area during th
    - training days and times;
    - venues and times for weekend matches.
 9. When the area manager closes the proposal period using the application control, the area manager or an association administrator confirms the proposals.
-10. The area coordinator manages youth registrations by federation, including the applicable federation-specific rules and costs. Each registration links the participant and federation, not a team; exact amounts and requirements remain TBD.
-11. The squad-manager and area coordinator manage each team's entry in a tournament organized by a federation. The entry records the federation, tournament, and associated cost, which is recorded as a team expense through [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md).
+10. The sports-area manager manages youth registrations by federation, including the applicable federation-specific rules and costs. Each registration links the participant and federation, not a team; exact amounts and requirements remain TBD. When a fund pays a registration cost, its manager records the actual expense in that fund through [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md), referencing the registration.
+11. The squad-manager and sports-area manager manage each team's entry in a tournament organized by a federation. The entry records the federation, tournament, and associated cost, which is recorded as a team expense through [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md).
 12. The area organizes meetings and may organize a party as an area activity.
 13. The area manager decides case by case how to handle overlapping sports-space proposals. A sports space may be shared by multiple teams at the same time, usually by no more than two teams.
 
@@ -93,4 +93,5 @@ Coordinate activities across senior and youth teams in one sports area during th
 
 - The association has one active sports season shared by all areas and teams. Association administrators explicitly open or close it through [UC-008: Sports season Management](UC-008-sports-season-management.md), independently of calendar dates.
 - Sports-area events and parties follow the calendar year, not the sports season.
+- Extra-team group events follow the calendar year.
 - Current sports areas are football, volleyball, and basketball.

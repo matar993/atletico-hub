@@ -7,3 +7,7 @@ The association centrally maintains a double-entry ledger of categorized income 
 Each quarter, a financial statement for every team and area reconciles its accounts against the central cash fund. The central cash fund may request an additional statement whenever needed. If a team or area's cash fund is depleted, it may request a transfer from central cash when its allocated budget allows it.
 
 Federation-registration funds may be managed at team, sports-area, or central association level.
+
+Membership and sports-organization records do not post to Finance automatically. See [UC-022: Manage area and team cash](use-cases/UC-022-manage-area-and-team-cash.md) for recording actual receipts, payments, and their source references.
+
+Finance does not reconcile membership-card records against ledger receipts or report missing or unmatched entries.

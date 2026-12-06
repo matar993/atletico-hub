@@ -53,7 +53,7 @@ CorrectStandings ..> : extend CalculateStandings
 
 ## Goal
 
-Turn fixture information into team-calendar match events and keep match results current without losing the ability to correct scraped data manually.
+Own fixture information, results, and standings, and publish confirmed match events for projection into team calendars without losing the ability to correct scraped data manually.
 
 ## Actors
 
@@ -66,10 +66,10 @@ Turn fixture information into team-calendar match events and keep match results 
 
 1. Fixture data is surfaced by DashboardAtletico.
 2. The system checks whether the fixture's source team is mapped to a team in Atletico Hub.
-3. If mapped, the system automatically creates a draft match event associated with that team.
+3. If mapped, the system automatically creates a draft canonical match event associated with that team.
 4. If not mapped, the system creates an unassigned draft event and flags it for review by a user with the `fixture-import-operator` profile.
 5. For an unassigned event, a user with the `fixture-import-operator` profile maps the source team and assigns the event to the corresponding team.
-6. An association administrator confirms each mapped draft and publishes it to the team's calendar.
+6. An association administrator confirms each mapped draft; the published match event is projected into the team's calendar.
 7. The match event carries its result.
 8. A separate job imports results and matches each result to a match event.
 9. If exactly one event matches, the system applies the imported result unless it conflicts with a manually corrected field.
@@ -118,6 +118,6 @@ The source fixture may include the team, competition or category, date and time,
 
 - Fixture events are created automatically from surfaced fixture data as drafts; an association administrator confirms them before calendar publication.
 - A user with the `fixture-import-operator` profile can manually edit data acquired through scraping.
-- Atletico Hub is authoritative for fixture schedules, manually corrected scores, and result provenance.
+- Competition data is authoritative for fixture schedules, published match events, manually corrected scores, and result provenance. Activities displays a projection of each published match event and does not independently create or edit its canonical competition data.
 - Changes to schedules, results, and standings do not belong in the consultation-only Home.
 

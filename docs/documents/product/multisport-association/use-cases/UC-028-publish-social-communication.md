@@ -7,7 +7,7 @@ usecase-beta
 direction LR
 actor Admin("A-001: Association administrator")
 actor TeamManager("A-003: User with squad-manager profile")
-actor AreaManager("A-008: Sports-area coordinator")
+actor AreaManager("A-008: Sports-area manager")
 actor Facebook("A-014: Facebook")
 actor Instagram("A-015: Instagram")
 systemBoundary app["Atletico Hub"]
@@ -61,7 +61,7 @@ Publish association communication through Facebook or Instagram.
 
 - A-001: Association administrator
 - A-003: User with the `squad-manager` profile
-- A-008: Sports-area coordinator acting as area manager
+- A-008: Sports-area manager
 - A-014: Facebook
 - A-015: Instagram
 

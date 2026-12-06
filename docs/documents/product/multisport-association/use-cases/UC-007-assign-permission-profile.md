@@ -7,7 +7,7 @@ usecase-beta
 direction LR
 actor Admin("A-001: Association administrator")
 actor SquadManager("A-003: Signed-in user with squad-manager profile")
-actor AreaManager("A-008: Sports-area coordinator acting as area manager")
+actor AreaManager("A-008: Sports-area manager")
 systemBoundary app["Atletico Hub"]
   AssignProfile("UC-007: Assign an application permission profile")
   SelectUserAndScope("Select a system user and permission scope")
@@ -46,7 +46,7 @@ Grant a system user application permissions for a team, sports area, extra-team 
 
 - A-001: Association administrator
 - A-003: Signed-in application user with the `squad-manager` profile
-- A-008: Sports-area coordinator acting as area manager
+- A-008: Sports-area manager
 
 ## Main flow
 

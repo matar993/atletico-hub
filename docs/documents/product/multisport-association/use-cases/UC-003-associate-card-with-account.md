@@ -32,7 +32,7 @@ Let a user link a card already entered by the association to their application a
 2. The user opens the profile's membership-card association flow.
 3. The user enters the sports season and progressive number printed on their card.
 4. The system finds the corresponding card already in the association's register.
-5. The system associates the card with the user's account.
+5. The system associates the card with the Person linked to the user's account.
 6. If the card is for the current sports season, the system marks the account as currently registered as a member and stops showing the reminder to obtain a card.
 
 ## Alternative flow

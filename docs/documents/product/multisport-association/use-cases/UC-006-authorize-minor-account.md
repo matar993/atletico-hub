@@ -58,7 +58,7 @@ Allow a minor to use team athlete functions while linking the account to a respo
 1. The responsible adult submits the minor's registration form; the parent or tutor pays the current-season “fuori di testa” card fee when applicable.
 2. The administrator records the parent or tutor's paid card when it is used to meet the requirement, as described in [UC-001: Issue a seasonal membership card](UC-001-issue-seasonal-membership-card.md).
 3. The administrator records the authorization provided by the parent or tutor, or by the squad-manager who assumes responsibility.
-4. The administrator creates the minor's system account and links it to the responsible adult. The administrator also creates the responsible adult's account if needed.
+4. The People context creates or reuses Person identities for the minor and responsible adult. Identity creates the minor's account linked to the minor's Person and links it to the responsible adult's account. If needed, Identity creates the responsible adult's account linked to that adult's Person.
 5. After team-season eligibility and enrollment requirements are met, the minor can use the team's athlete functions without administrative permissions.
 
 ## Alternative flows
@@ -70,4 +70,5 @@ Allow a minor to use team athlete functions while linking the account to a respo
 
 - The minor must always be linked to a responsible adult.
 - The responsible adult must renew the authorization each sports season.
+- While the minor has an active team-season roster entry, a linked parent or tutor account acts as a communication proxy for the minor's team: it receives call-up notifications and team mailing-list email without a team `ScopeAssociation`. This does not grant access to the team's private calendar or Stacce; team email still requires the adult's own current-season membership card.
 - Before team-season enrollment, the minor's seasonal fee must be paid or recorded as free under [UC-011: Enroll an athlete in a team season](UC-011-enroll-athlete-in-team-season.md); this decision is independent of the parent or tutor card requirement.

@@ -7,7 +7,7 @@ usecase-beta
 direction LR
 actor Admin("A-001: Association administrator")
 actor TeamManager("A-003: User with squad-manager profile")
-actor AreaManager("A-008: Sports-area coordinator")
+actor AreaManager("A-008: Sports-area manager")
 actor GroupCoordinator("A-012: Extra-team group coordinator")
 systemBoundary app["Atletico Hub"]
   CoordinateCommunication("UC-026: Coordinate internal communication (announcements only)")
@@ -30,7 +30,7 @@ Use scoped announcements for official communication while retaining all existing
 
 - A-001: Association administrator
 - A-003: User with the `squad-manager` profile
-- A-008: Sports-area coordinator
+- A-008: Sports-area manager
 - A-012: Extra-team group coordinator
 
 ## App-announcement flow

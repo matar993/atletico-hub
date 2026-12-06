@@ -53,6 +53,8 @@ Register a member's paid card for one sports season and give it that season's pr
 
 - The application does not process or validate the payment.
 - Payment happens outside this flow.
+- Entering the card does not create a cash-ledger entry. The actual paid membership fee is recorded manually as central-cash income through [UC-022: Manage area and team cash](UC-022-manage-area-and-team-cash.md).
+- The system does not reconcile card entries against cash-ledger entries or report missing or unmatched membership-fee receipts.
 
 ## Outcome
 

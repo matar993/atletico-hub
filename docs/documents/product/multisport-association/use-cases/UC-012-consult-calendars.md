@@ -39,11 +39,13 @@ Find sporting and non-sporting activities in the association calendar or in a sp
 
 ## Visibility rules
 
-- Association-wide and area-organized events follow the calendar year.
+- Association-wide, area-organized, and extra-team group events follow the calendar year.
 - Team activities follow the sports season.
+- Activities retain their actual dates. Team activities are associated with the applicable sports-season record; other listed scopes use the calendar year.
 - Stacce turns and their attendance records appear only in the assigned team's calendar, not in the general calendar.
-- Members see all events belonging to their team, area, extra-team group, or association scope, including private events.
-- Private events are visible only to members of their owning scope. Public events appear in the general calendar and are visible to signed-in users across scopes.
+- Accounts with an active `ScopeAssociation` to an activity's owning scope see its private events. Public events appear in the general calendar and are visible to signed-in users across scopes.
+- Team-scope association determines access to the team's calendar and private events; seasonal roster enrollment is separate and determines sports roles and participation.
+- A parent or tutor linked to a minor receives team call-up communications as described in [UC-006](UC-006-authorize-minor-account.md), but does not inherit calendar visibility through that communication proxy.
 - Training activities can be private. Assemblies and parties can start private and later become public; matches are public. The same visibility model applies to team, area, and association events.
 - Only the squad-manager for a team, the area manager for an area, the assigned coordinator for an extra-team group, or an association administrator for association-wide activities can create or manage event visibility, including making an event public.
 

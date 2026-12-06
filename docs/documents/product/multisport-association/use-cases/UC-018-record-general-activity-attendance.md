@@ -9,7 +9,7 @@ actor Participant("A-003: Signed-in participant or member of the activity's scop
 actor Admin("A-001: Association administrator")
 actor Coach("A-006: Coach")
 actor Manager("A-007: Manager")
-actor AreaManager("A-008: Sports-area coordinator")
+actor AreaManager("A-008: Sports-area manager")
 actor GroupCoordinator("A-012: Extra-team group coordinator")
 systemBoundary app["Atletico Hub"]
   RecordAttendance("UC-018: Record general-activity attendance")
@@ -34,7 +34,7 @@ Keep attendance records for a general activity without treating them as match ca
 - A-001: Association administrator responsible for an association-wide activity
 - A-006: Coach recording attendance for a general team activity
 - A-007: Manager recording attendance for a general team activity
-- A-008: Sports-area coordinator acting as area manager for an area activity
+- A-008: Sports-area manager for an area activity
 - A-012: Extra-team group coordinator for a group activity
 
 ## Main flow

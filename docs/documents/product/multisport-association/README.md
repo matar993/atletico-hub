@@ -20,7 +20,7 @@ The current application is a React web app, a FastAPI API, and a PostgreSQL data
 | [Teams and sports areas](teams-and-sports-areas.md) | You need areas, teams, seasons, registrations, or sports-space coordination |
 | [Cash management](cash-management.md) | You need team, area, or central budgets and cash records |
 | [Activities and participation](activities-and-participation.md) | You need calendar, match call-up, attendance, or assembly behavior |
-| [Training sessions](training.md) | You need exercise-library or training-session behavior |
+| [Training plans](training.md) | You need the exercise library or team training-plan behavior |
 | [Communications](communications.md) | You need internal or external communication needs and proposals |
 | [Product boundaries](product-boundaries.md) | You need system boundaries or unresolved product decisions |
 | [Use cases](use-cases/README.md) | You need user goals and the main flows through the product |

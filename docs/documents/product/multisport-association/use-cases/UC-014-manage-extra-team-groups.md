@@ -67,7 +67,7 @@ Coordinate users around a specific topic through groups outside the association'
 - Association administrators create, edit, and archive extra-team groups.
 - Archiving a group preserves the group, its events, and its history.
 - Permanently deleting a group removes only the group; its events and history are preserved.
-- Each group coordinates users around a specific topic; it has no teams, training sessions, sports roster, or federation registrations.
+- Each group coordinates users around a specific topic; it has no teams, training plans, sports roster, or federation registrations.
 - Each group has an explicit member list maintained by its coordinators and association administrators. Members may or may not belong to the association.
 - Group coordinators manage events in their assigned group's scope, including event visibility and cancellation.
-- When a user is added to a group, only that user is notified; when a user is removed, only that user is notified.
+- When a user is added to a group, only that user is notified; when a user is removed, only that user is notified. Removing a member also revokes their group `ScopeAssociation`.

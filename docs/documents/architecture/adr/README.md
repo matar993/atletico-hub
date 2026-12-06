@@ -13,3 +13,4 @@ Decisions that span the whole project, one file per decision. Decisions that bel
 | [0007](0007-email-and-password-login-with-personal-invite-links.md) | Users sign in with email and password; accounts come only from personal invite links; sessions live in Postgres | accepted | 2026-11-20 |
 | [0008](0008-permissions-in-code-checked-on-every-route.md) | Routes check permissions mapped from roles in code; answers carry the actions the user may take on each resource | accepted | 2026-11-20 |
 | [0009](0009-use-ddd-and-clean-architecture-across-backend-modules.md) | Use DDD and Clean Architecture across backend modules | proposed | 2026-12-03 |
+| [0010](0010-person-identity-in-people-context.md) | Model Person identity in a People bounded context | proposed | 2026-12-06 |

@@ -8,7 +8,7 @@ direction LR
 actor Admin("A-001: Association administrator")
 actor Member("A-002: Member")
 actor TeamManager("A-003: Signed-in application user with squad-manager profile")
-actor AreaManager("A-008: Sports-area coordinator")
+actor AreaManager("A-008: Sports-area manager")
 actor EmailProvider("A-013: Email delivery provider (TBD)")
 systemBoundary app["Atletico Hub"]
   SendMemberCommunication("UC-027: Send member communications")
@@ -49,7 +49,7 @@ Send members weekly match-calendar information, assembly notices, and other inst
 - A-001: Association administrator
 - A-002: Member
 - A-003: Signed-in application user with the `squad-manager` profile
-- A-008: Sports-area coordinator acting as area manager
+- A-008: Sports-area manager
 - A-013: Email delivery provider; provider selection remains TBD.
 
 ## Weekly match-calendar flow
@@ -76,7 +76,9 @@ Send members weekly match-calendar information, assembly notices, and other inst
 
 - The association maintains a general mailing list and separate lists for teams and sports areas.
 - Only people with a membership card valid for the current sports season are eligible recipients.
-- Association administrators maintain the contact details used by the mailing lists. People report corrections to the association.
+- A recipient of an area mailing list must also have an account associated with that area scope.
+- A recipient of a team mailing list must have an account associated with that team's scope; roster enrollment alone does not add someone to the list. A linked parent or tutor of an active rostered minor may receive the team's email as a communication proxy without their own team `ScopeAssociation`, provided they hold their own current-season membership card.
+- Association administrators maintain mailing contact details in People. These communication contacts are separate from Identity's account email, which is not copied automatically. People report contact corrections to the association.
 
 ## Preferences and opt-out
 

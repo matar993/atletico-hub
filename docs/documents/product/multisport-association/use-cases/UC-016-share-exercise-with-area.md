@@ -13,7 +13,7 @@ systemBoundary app["Atletico Hub"]
   ProposeChange("Submit a change as a pull request")
   EditSharedExercise("Edit shared original (author only)")
   IntegrateChange("Integrate a proposed change (author only)")
-  CreateVersion("Publish new version for new uses; existing sessions retain theirs")
+  CreateVersion("Publish new version for new uses; existing plans retain theirs")
   RemoveExercise("Remove from area library (author only; existing uses retained)")
 end
 Coach -- ShareExercise
@@ -44,7 +44,7 @@ Make a coach's exercise PDF reusable by teams in the same sports area.
 
 1. A coach adds a PDF describing an exercise to the exercise library in their own format and style.
 2. The coach who added the exercise publishes it to the sports-area library.
-3. A coach from another team in that area can select the exercise for a training-session slot.
+3. A coach from another team in that area can select the exercise for a training-plan slot.
 4. The coach can copy the shared exercise into their own library and edit the copy; the shared original remains unchanged.
 
 ## Constraints
@@ -55,5 +55,5 @@ Make a coach's exercise PDF reusable by teams in the same sports area.
 - Area-level sharing makes the exercise reusable across teams in that area.
 - Coaches from other teams cannot edit the shared original.
 - Other coaches can submit proposed changes to the shared original as a pull request; only its author can integrate them.
-- An edit or integrated proposal creates a new version. Sessions keep the version they selected; new sessions use the latest version.
-- Removing an exercise from the area library prevents new uses but preserves it in existing sessions.
+- An edit or integrated proposal creates a new version. Training plans keep the version they selected; new plans use the latest version.
+- Removing an exercise from the area library prevents new uses but preserves it in existing training plans.

@@ -10,7 +10,7 @@ actor Coach("A-006: Coach with training-attendance-staff profile")
 actor Manager("A-007: Manager with training-attendance-staff profile")
 actor SquadManager("A-003: Signed-in user with squad-manager profile")
 systemBoundary app["Atletico Hub"]
-  RecordAttendance("UC-017: Record training attendance")
+  RecordAttendance("UC-017: Record training attendance for a calendar activity")
   ValidateAttendance("Verify entries and confirm the complete attendance list")
   EditValidatedEntry("Edit a validated entry without losing validation")
   ConfigureSelfReporting("Set self-reporting eligibility per youth player")
@@ -42,7 +42,7 @@ EditValidatedEntry ..> : extend RecordAttendance
 
 ## Goal
 
-Let players report their own attendance or absence, then let team staff validate the session's attendance list and review attendance history.
+Let players report their own attendance or absence, then let team staff validate the calendar activity's attendance list and review attendance history.
 
 ## Actors
 
@@ -51,19 +51,24 @@ Let players report their own attendance or absence, then let team staff validate
 - A-006: Coach
 - A-007: Manager
 
+## Preconditions
+
+- A training activity exists on the team's calendar.
+- The player is enrolled in the team's active-season roster and has the `training-attendance-participant` profile.
+
 ## Main flow
 
-1. A player opens a training session belonging to their team.
-2. The player records either attendance or absence for that session.
+1. A rostered player with the `training-attendance-participant` profile opens a training activity on their team's calendar.
+2. The player records either attendance or absence for that calendar activity.
 3. The player may add a reason for an absence.
-4. A coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, verifies every entry and confirms the complete attendance list for the session, validating all entries.
+4. A coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, verifies every entry and confirms the complete attendance list for the activity, validating all entries.
 5. A coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, may later change a validated entry without losing its validated status.
 
 ## Youth-team flow
 
-1. A coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, decides for each youth player whether self-reporting is enabled and configures it.
+1. A coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, decides for each rostered youth player whether self-reporting is enabled and configures it.
 2. A player with self-reporting enabled enters their attendance or absence and may add a reason.
-3. At every session, a coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, records or verifies every youth player's attendance or absence, including entries already self-reported.
+3. For every training activity, a coach or manager with the team-scoped `training-attendance-staff` profile, or a `squad-manager`, records or verifies every rostered youth player's attendance or absence, including entries already self-reported.
 
 ## Statistics
 
@@ -73,9 +78,13 @@ Let players report their own attendance or absence, then let team staff validate
 
 Quarterly and annual periods follow the sports season.
 
+Attendance belongs to the scheduled training calendar activity, not the optional training plan. A plan may be linked to the activity but is not required for attendance.
+
 ## Application permission profiles
 
 - The team `squad-manager` assigns the `training-attendance-participant` profile to team athletes. It permits each athlete to report their own attendance or absence and view all training attendance records for the team. A youth athlete may self-report only when a coach or manager with the team-scoped `training-attendance-staff` profile, or the `squad-manager`, enables it.
+- Team-scope association alone does not permit a person to report training attendance; the person must be enrolled in the team's active-season roster and have the `training-attendance-participant` profile.
+- Participation checks both the profile assignment and the active-season roster. Closing the season ends attendance eligibility even if the profile assignment remains.
 - The team `squad-manager` assigns the `training-attendance-staff` profile to coaches and managers. It permits them to configure youth self-reporting per athlete, record or verify youth attendance, validate the complete attendance list, edit validated entries without losing validation, and view team attendance records and statistics.
 - The `squad-manager` application profile automatically grants the same staff permissions within its team.
 
