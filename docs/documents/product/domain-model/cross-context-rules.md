@@ -25,13 +25,13 @@ When an association administrator closes the sports season ([UC-008](../multispo
 
 1. Identity expires team `ScopeAssociation` records, except for accounts with an active team-scoped staff profile.
 2. Activities and participation ends training-attendance eligibility; participant profiles are not revoked.
-3. Unspent team and area budgets return to central cash as transfers ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)).
+3. Team and area budgets lapse. At the end of the season, each team and area fund returns its whole cash balance to central cash; fund managers and an association administrator record the transfer manually, so season closure posts no entry ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)).
 
 ## Person merge
 
 An association administrator verifies a suspected duplicate and requests a manual merge in People ([UC-002](../multisport-association/use-cases/UC-002-maintain-member-register.md)):
 
-1. The owning contexts resolve conflicts first. Identity resolves two accounts, Membership resolves two register entries, and Sports organization resolves duplicate entries for the same team and season.
+1. The owning contexts resolve conflicts first. Identity resolves two accounts, Membership resolves two register entries, Sports organization resolves duplicate roster entries for the same team and season and duplicate federation registrations for the same federation and season, and Activities and participation resolves duplicate attendance or call-up entries for the same activity or match. Duplicates are never collapsed automatically.
 2. People keeps one canonical `PersonId` and publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`.
 3. Identity, Membership, Sports organization, Finance, and Activities and participation redirect their references, keep their histories, and confirm to People.
 4. People marks the merge complete after every context confirms.

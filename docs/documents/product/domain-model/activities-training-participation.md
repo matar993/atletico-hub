@@ -8,7 +8,7 @@ One context owns calendar activities, assembly and meeting records, and every at
 
 | Aggregate | Holds | Protects |
 |---|---|---|
-| `Activity` | Scope, type, title, start and end, location, visibility, season (team activities only) | Only the scope owner creates, cancels, and changes visibility; cancellation notifies participants and deletes the event ([UC-012](../multisport-association/use-cases/UC-012-consult-calendars.md), [UC-013](../multisport-association/use-cases/UC-013-create-calendar-activity.md)) |
+| `Activity` | Scope, type, title, start and end, location, visibility, season (team activities only) | Only the scope owner creates, cancels, and changes visibility; cancellation notifies participants and marks the activity cancelled, keeping it and its linked records in the history; statistics exclude cancelled activities ([UC-012](../multisport-association/use-cases/UC-012-consult-calendars.md), [UC-013](../multisport-association/use-cases/UC-013-create-calendar-activity.md)) |
 | `MatchCalendarEntry` | Projection of a published `MatchEvent` | Read-only; the context does not create or edit canonical match data ([UC-020](../multisport-association/use-cases/UC-020-maintain-match-events-and-results.md)) |
 | `GeneralAttendance` | Activity, participant, presence or absence, optional reason | Self-report or scope-manager entry; no validation ([UC-018](../multisport-association/use-cases/UC-018-record-general-activity-attendance.md)) |
 | `ExtraTeamGroup` | Name, coordinators, member list, status | Managed by association administrators; members need no membership; archiving keeps events and history ([UC-014](../multisport-association/use-cases/UC-014-manage-extra-team-groups.md)) |

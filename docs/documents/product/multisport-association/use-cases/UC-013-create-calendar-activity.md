@@ -52,7 +52,8 @@ Schedule a sporting or non-sporting activity under the team, sports area, extra-
 - The association administrator assigns one or more coordinators to each extra-team group; those coordinators manage the group's activities.
 - Only the squad-manager, area manager, group coordinator, or association administrator for their respective scope can create or manage private activities and change their visibility to public.
 - Required event fields are title, activity type, start and end date and time, and location.
-- When a scope manager cancels an event, the system notifies registered participants and deletes the event.
+- When a scope manager cancels an event, the system notifies registered participants and marks the event as cancelled. A cancelled event leaves the calendars but stays in the history with its attendance records, meeting records, and links from training plans, announcements, and social posts.
+- Attendance statistics exclude cancelled events.
 - Match events are owned by the competition-data flow in [UC-020: Maintain match events and results](UC-020-maintain-match-events-and-results.md); the calendar shows a projection of the published match event.
 - New imported or manually created match-event drafts are published to the team's calendar only after an association administrator confirms them. Changes to an existing published event do not affect its calendar data until confirmed; see [UC-020: Maintain match events and results](UC-020-maintain-match-events-and-results.md).
 - A training plan can exist without a calendar event; see [UC-015: Prepare a training plan](UC-015-prepare-training-session.md).

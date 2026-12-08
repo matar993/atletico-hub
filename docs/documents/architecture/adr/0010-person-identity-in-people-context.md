@@ -10,7 +10,7 @@ Atletico Hub currently runs as a modular monolith; ADR-0009 proposes DDD and inc
 
 ## Decision
 
-In the future target model, People owns stable Person identities, current anagraphical data and its change history, and communication contacts. Identity owns accounts, login email, and `ScopeAssociation` records; login email is not copied automatically to People communication contacts. Membership owns optional member-register entries, codice fiscale, register status, cards, and membership and season history. Invitations reference PersonId when known or create a Person on acceptance. A manual merge is blocked until Identity resolves duplicate accounts, Membership resolves duplicate register entries, and Sports organization resolves duplicate roster entries for the same team and season. People then publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`; Identity, Membership, Sports organization, Finance, and Activities and participation update their references, preserve their histories, and confirm completion to People. People is a bounded context, not a deployment decision.
+In the future target model, People owns stable Person identities, current anagraphical data and its change history, and communication contacts. Identity owns accounts, login email, and `ScopeAssociation` records; login email is not copied automatically to People communication contacts. Membership owns optional member-register entries, codice fiscale, register status, cards, and membership and season history. Invitations reference PersonId when known or create a Person on acceptance. A manual merge is blocked until Identity resolves duplicate accounts, Membership resolves duplicate register entries, Sports organization resolves duplicate roster entries for the same team and season and duplicate federation registrations for the same federation and season, and Activities and participation resolves duplicate attendance or call-up entries for the same activity or match. People then publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`; Identity, Membership, Sports organization, Finance, and Activities and participation update their references, preserve their histories, and confirm completion to People. People is a bounded context, not a deployment decision.
 
 ## Alternatives Considered
 
@@ -33,7 +33,7 @@ In the future target model, People owns stable Person identities, current anagra
 ### Negative
 - Contexts must maintain references to PersonId across domain boundaries.
 - Invitations or register entries without a known PersonId require explicit Person selection or creation rather than automatic matching.
-- A merge can remain blocked until conflicting account, register, or roster records are resolved; each affected context must apply and confirm the `PersonMerged` event.
+- A merge can remain blocked until conflicting account, register, roster, federation-registration, attendance, or call-up records are resolved; each affected context must apply and confirm the `PersonMerged` event.
 
 ### Risks
 - Invitations or register entries without a known PersonId can result in duplicate Person records.
