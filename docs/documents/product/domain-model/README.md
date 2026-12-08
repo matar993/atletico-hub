@@ -40,7 +40,6 @@ flowchart LR
   SportsOrg[Sports organization]
   Competition[Competition data]
   Activities[Activities and participation]
-  AssocActivities[Association activities]
   Training
   Finance
   Communications
@@ -52,7 +51,6 @@ flowchart LR
   SportsOrg -- reads current cards --> Membership
   Competition -- team mapping --> SportsOrg
   Activities -- published match projection --> Competition
-  AssocActivities -- calendar entry --> Activities
   Training -- optional link to training activity --> Activities
   Activities -- roster projection --> SportsOrg
   Activities -- profile projection --> Identity
@@ -69,6 +67,6 @@ Arrows point from the consuming context to the context that owns the referenced 
 |---|---|
 | [People, Identity, and Membership](people-identity-membership.md) | You need Person identity, accounts, scope access, profiles, minors, or member cards |
 | [Sports organization and Competition data](sports-organization-and-competition.md) | You need areas, teams, seasons, rosters, federation registrations, match events, or standings |
-| [Activities and participation, Association activities, and Training](activities-training-participation.md) | You need calendar activities, groups, Stacce, attendance, call-ups, meetings, or training plans |
+| [Activities and participation, and Training](activities-training-participation.md) | You need calendar activities, groups, Stacce, attendance, call-ups, meetings, or training plans |
 | [Finance and Communications](finance-and-communications.md) | You need cash funds, ledgers, budgets, statements, announcements, member email, or social posts |
 | [Cross-context rules](cross-context-rules.md) | You need references, projections, season closure effects, Person merge, or open model questions |

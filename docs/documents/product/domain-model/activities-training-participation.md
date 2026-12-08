@@ -1,10 +1,10 @@
-# Activities and participation, Association activities, and Training
+# Activities and participation, and Training
 
-Contexts that own scheduled activities, attendance, call-ups, informal meetings, and training plans.
+Contexts that own scheduled activities, informal meetings, attendance, call-ups, and training plans.
 
 ## Activities and participation
 
-One context owns calendar activities and every attendance record: general activities, Stacce turns, and training. It also owns match call-ups, which reference its own projection of published match events.
+One context owns calendar activities, assembly and meeting records, and every attendance record: general activities, Stacce turns, and training. It also owns match call-ups, which reference its own projection of published match events.
 
 | Aggregate | Holds | Protects |
 |---|---|---|
@@ -14,6 +14,7 @@ One context owns calendar activities and every attendance record: general activi
 | `ExtraTeamGroup` | Name, coordinators, member list, status | Managed by association administrators; members need no membership; archiving keeps events and history ([UC-014](../multisport-association/use-cases/UC-014-manage-extra-team-groups.md)) |
 | `TrainingAttendance` | Training `Activity`, `PersonId` entries, self-report flags, validation status | Requires an active-season roster entry and the `training-attendance-participant` profile; staff validate the list; validated entries stay validated after edits; youth staff record or verify every entry ([UC-017](../multisport-association/use-cases/UC-017-record-training-attendance.md)) |
 | `CallUp` | `MatchCalendarEntry`, team, selected athletes, status | Only athletes on the active-season roster; created by the team's coach or a `squad-manager`; locked at match start; no change history ([UC-019](../multisport-association/use-cases/UC-019-create-match-call-ups.md)) |
+| `MeetingRecord` | Calendar activity, agenda, participant list, minutes | Any participant edits agenda, participants, and minutes; changes notify all participants ([UC-024](../multisport-association/use-cases/UC-024-record-assembly-or-meeting.md)) |
 | `StacceSchedule` and `Turn` | Season, team, start and end, coverage, attendance | Youth teams are never assigned a turn; reassignment only before the turn starts and without attendance transfer; coverage does not reassign the turn ([UC-021](../multisport-association/use-cases/UC-021-manage-stacce-turns.md)) |
 
 - Private activities are visible to accounts with an active `ScopeAssociation` to the owning scope; public activities appear in the general calendar.
@@ -22,12 +23,6 @@ One context owns calendar activities and every attendance record: general activi
 - Call-up notifications go to accounts with an active team `ScopeAssociation` and to parent or tutor proxies of active rostered minors.
 - Attendance and call-up statistics use monthly, quarterly, annual, and custom periods; quarters and years follow the sports season.
 - Whether Stacce belongs in Activities and participation or in a distinct context is `TBD` ([Service boundaries](../microservices-evolution/service-boundaries.md)).
-
-## Association activities
-
-| Aggregate | Holds | Protects |
-|---|---|---|
-| `MeetingRecord` | Calendar activity, agenda, participant list, minutes | Any participant edits agenda, participants, and minutes; changes notify all participants ([UC-024](../multisport-association/use-cases/UC-024-record-assembly-or-meeting.md)) |
 
 ## Training
 
