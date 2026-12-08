@@ -14,3 +14,4 @@ Decisions that span the whole project, one file per decision. Decisions that bel
 | [0008](0008-permissions-in-code-checked-on-every-route.md) | Routes check permissions mapped from roles in code; answers carry the actions the user may take on each resource | accepted | 2026-11-20 |
 | [0009](0009-use-ddd-and-clean-architecture-across-backend-modules.md) | Use DDD and Clean Architecture across backend modules | proposed | 2026-12-03 |
 | [0010](0010-person-identity-in-people-context.md) | Model Person identity in a People bounded context | proposed | 2026-12-06 |
+| [0011](0011-authorize-from-local-projections-of-identity-grants.md) | Services authorize requests from local projections of Identity grants | proposed | 2026-12-08 |
