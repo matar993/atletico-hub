@@ -81,7 +81,7 @@ classDiagram
     type
     progressiveNumber
   }
-  Account "0..*" --> "1" Person
+  Account --> "1" Person : accounts per Person TBD
   Account "0..*" --> "0..1" Account : responsible adult
   Invitation --> "0..1" Person
   ScopeAssociation "0..*" --> "1" Account

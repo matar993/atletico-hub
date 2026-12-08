@@ -47,16 +47,18 @@ flowchart LR
   Identity -- PersonId --> People
   Membership -- PersonId --> People
   SportsOrg -- PersonId --> People
+  Activities -- PersonId --> People
+  Finance -- PersonId --> People
   SportsOrg -- ensures team ScopeAssociation --> Identity
   SportsOrg -- reads current cards --> Membership
   Competition -- team mapping --> SportsOrg
   Activities -- published match projection --> Competition
   Training -- optional link to training activity --> Activities
   Activities -- roster projection --> SportsOrg
-  Activities -- profile projection --> Identity
+  Activities -- profile, scope-association, and proxy projections --> Identity
   Finance -- source references --> Membership
   Finance -- source references --> SportsOrg
-  Communications -- scope and card projections --> Identity
+  Communications -- scope-association and proxy projections --> Identity
   Communications -- contacts --> People
   Communications -- current cards --> Membership
 ```
