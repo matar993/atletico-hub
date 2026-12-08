@@ -6,11 +6,11 @@
 
 ## Context
 
-ADR-0009 proposes independently deployable services; requests reach them from the API proxy as RPC messages over a message broker. Today the monolith checks `can(account, permission)` in one process from roles mapped in code (ADR-0008). In the target, Identity owns `ProfileAssignment` and `ScopeAssociation` records, scoped to teams, areas, groups, or the association, and a person may hold profiles on many scopes. Many permissions also depend on facts owned by other contexts: roster roles, group coordinators, meeting participants, guardian links. Season closure and revocations must end access without a redeploy or a new login. This ADR applies only to the target model and does not change the current monolith.
+ADR-0009 proposes independently deployable services; requests reach them from the API proxy as RPC messages over a message broker. Today the monolith checks `can(account, permission)` in one process from roles mapped in code (ADR-0008). In the target, Identity owns `ProfileAssignment` and `ScopeAssociation` records, scoped to teams, areas, groups, or the association, and a person may hold profiles on many scopes. Identity also owns guardian links: the link from a minor's account to a responsible adult's account and the minor's seasonal `MinorAuthorization`; other contexts use them to send call-up notifications and team email to guardians acting as communication proxies. Many permissions also depend on facts owned by other contexts: roster roles, group coordinators, meeting participants. Season closure and revocations must end access without a redeploy or a new login. This ADR applies only to the target model and does not change the current monolith.
 
 ## Decision
 
-The API proxy authenticates the session and propagates the caller's `AccountId` and `PersonId` in each RPC message in a form services can verify. Identity publishes events whenever a `ProfileAssignment` or `ScopeAssociation` is created, revoked, or expired; each service keeps a local projection of the grants it needs. The service that owns a resource decides every action on it, combining the projected grants with its own domain facts and the domain projections it already keeps, and returns the per-resource `permissions` flags that ADR-0008 introduced.
+The API proxy authenticates the session and propagates the caller's `AccountId` and `PersonId` in each RPC message in a form services can verify. Identity publishes events whenever a `ProfileAssignment` or `ScopeAssociation` is created, revoked, or expired, and whenever a guardian link or `MinorAuthorization` is created, changed, or ended; each service keeps a local projection of the grants it needs. The service that owns a resource decides every action on it, combining the projected grants with its own domain facts and the domain projections it already keeps, and returns the per-resource `permissions` flags that ADR-0008 introduced.
 
 ## Alternatives Considered
 
@@ -34,7 +34,7 @@ The API proxy authenticates the session and propagates the caller's `AccountId` 
 ### Positive
 - Services authorize without calling Identity and keep working during an Identity outage.
 - Authorization stays with the owner of each resource, together with its domain rules, as in ADR-0008.
-- Revocations and season-closure expiry reach services as events, without token renewal.
+- Revocations, season-closure expiry, and ended guardian links reach services as events, without token renewal.
 
 ### Negative
 - Every service implements and maintains a grant projection, including replay and rebuild.

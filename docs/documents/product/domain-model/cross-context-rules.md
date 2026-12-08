@@ -15,7 +15,7 @@ References, projections, and workflows that span more than one bounded context. 
 ## Projections
 
 - Activities and participation keeps a read-only projection of published match events for calendar queries and call-ups.
-- Activities and participation keeps projections of active roster entries and team-scoped participant and staff profiles.
+- Activities and participation keeps projections of active roster entries, team-scoped participant and staff profiles, and guardian links for call-up notifications.
 - Communications resolves recipients from current-season cards (Membership), active scope associations and proxy links (Identity), and contacts (People).
 - Sports organization checks youth eligibility against current-season parent or tutor cards from Membership; if Membership is unavailable, enrollment is not completed ([UC-010](../multisport-association/use-cases/UC-010-check-team-assignment-eligibility.md)).
 
