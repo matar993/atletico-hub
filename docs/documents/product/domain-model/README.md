@@ -4,7 +4,7 @@ Bounded contexts, aggregates, invariants, and cross-context references derived f
 
 > **Source**: [use cases](../multisport-association/use-cases/README.md) and product analysis in [Multisport association](../multisport-association/README.md); [ADR-0010](../../architecture/adr/0010-person-identity-in-people-context.md)
 > **Owner**: TBD
-> **Last update**: 2026-12-06
+> **Last update**: 2026-12-08
 > **Scope**: target domain model of the multisport association platform; not the current implementation
 > **Markers**: TBD, TO REVIEW
 
@@ -39,10 +39,9 @@ flowchart LR
   Membership
   SportsOrg[Sports organization]
   Competition[Competition data]
-  Activities[Activities and groups]
+  Activities[Activities and participation]
   AssocActivities[Association activities]
   Training
-  Participation
   Finance
   Communications
 
@@ -55,10 +54,8 @@ flowchart LR
   Activities -- published match projection --> Competition
   AssocActivities -- calendar entry --> Activities
   Training -- optional link to training activity --> Activities
-  Participation -- roster projection --> SportsOrg
-  Participation -- profile projection --> Identity
-  Participation -- training activity --> Activities
-  Participation -- published match --> Competition
+  Activities -- roster projection --> SportsOrg
+  Activities -- profile projection --> Identity
   Finance -- source references --> Membership
   Finance -- source references --> SportsOrg
   Communications -- scope and card projections --> Identity
@@ -72,6 +69,6 @@ Arrows point from the consuming context to the context that owns the referenced 
 |---|---|
 | [People, Identity, and Membership](people-identity-membership.md) | You need Person identity, accounts, scope access, profiles, minors, or member cards |
 | [Sports organization and Competition data](sports-organization-and-competition.md) | You need areas, teams, seasons, rosters, federation registrations, match events, or standings |
-| [Activities, Training, and Participation](activities-training-participation.md) | You need calendar activities, groups, Stacce, meetings, training plans, attendance, or call-ups |
+| [Activities and participation, Association activities, and Training](activities-training-participation.md) | You need calendar activities, groups, Stacce, attendance, call-ups, meetings, or training plans |
 | [Finance and Communications](finance-and-communications.md) | You need cash funds, ledgers, budgets, statements, announcements, member email, or social posts |
 | [Cross-context rules](cross-context-rules.md) | You need references, projections, season closure effects, Person merge, or open model questions |

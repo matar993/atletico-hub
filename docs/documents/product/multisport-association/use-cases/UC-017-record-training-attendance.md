@@ -84,7 +84,7 @@ Attendance belongs to the scheduled training calendar activity, not the optional
 
 - The team `squad-manager` assigns the `training-attendance-participant` profile to team athletes. It permits each athlete to report their own attendance or absence and view all training attendance records for the team. A youth athlete may self-report only when a coach or manager with the team-scoped `training-attendance-staff` profile, or the `squad-manager`, enables it.
 - Team-scope association alone does not permit a person to report training attendance; the person must be enrolled in the team's active-season roster and have the `training-attendance-participant` profile.
-- Participation checks both the profile assignment and the active-season roster. Closing the season ends attendance eligibility even if the profile assignment remains.
+- The Activities and participation context checks both the profile assignment and the active-season roster. Closing the season ends attendance eligibility even if the profile assignment remains.
 - The team `squad-manager` assigns the `training-attendance-staff` profile to coaches and managers. It permits them to configure youth self-reporting per athlete, record or verify youth attendance, validate the complete attendance list, edit validated entries without losing validation, and view team attendance records and statistics.
 - The `squad-manager` application profile automatically grants the same staff permissions within its team.
 

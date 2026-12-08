@@ -53,7 +53,7 @@ Maintain a person's optional member-register entry, independently from membershi
 - For a verified duplicate, the association administrator requests a manual merge in People and coordinates conflict resolution with the owning contexts before the merge.
 - The merge is blocked until Identity resolves a conflict where both Persons have an account, Membership resolves a conflict where both have a member-register entry, and Sports organization resolves duplicate entries for the same team and sports season.
 - Once the conflicts are resolved, People keeps one canonical PersonId and publishes `PersonMerged(canonicalPersonId, mergedPersonIds)`.
-- Identity, Membership, Sports organization, Finance, and Participation apply the event, redirect their references to the canonical PersonId, preserve their histories, and confirm completion to People. People marks the merge complete after every context confirms. The system never matches or merges Persons automatically.
+- Identity, Membership, Sports organization, Finance, and Activities and participation apply the event, redirect their references to the canonical PersonId, preserve their histories, and confirm completion to People. People marks the merge complete after every context confirms. The system never matches or merges Persons automatically.
 
 ## Constraints
 
