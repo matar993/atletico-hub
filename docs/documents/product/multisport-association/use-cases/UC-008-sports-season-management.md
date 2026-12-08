@@ -52,4 +52,5 @@ Allow an association administrator to explicitly open or close the single sports
 - The sports season is shared by all sports areas and teams; the association administrator opens or closes it once for the whole association.
 - Opening and closing are explicit administrator actions, not automatic or driven by calendar dates.
 - Closing the season expires team scope access for accounts without an active team-scoped staff profile; it does not automatically renew other team associations for the next season.
+- Closing the season makes team and area budgets lapse. Each team and area cash fund then returns its whole cash balance to central cash; the transfer is recorded manually under [UC-023: Allocate sports-season budgets](UC-023-allocate-sports-season-budgets.md), so closing the season posts no ledger entry.
 

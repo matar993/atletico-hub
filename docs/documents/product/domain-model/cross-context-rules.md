@@ -25,7 +25,7 @@ When an association administrator closes the sports season ([UC-008](../multispo
 
 1. Identity expires team `ScopeAssociation` records, except for accounts with an active team-scoped staff profile.
 2. Activities and participation ends training-attendance eligibility; participant profiles are not revoked.
-3. Team and area budgets lapse. At the end of the season, each team and area fund returns its whole cash balance to central cash; fund managers and an association administrator record the transfer manually, so season closure posts no entry ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)).
+3. Team and area budgets lapse, and each team and area fund returns its whole cash balance to central cash; fund managers and an association administrator record the transfer manually, so season closure posts no entry ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)).
 
 ## Person merge
 

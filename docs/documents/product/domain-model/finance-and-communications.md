@@ -11,7 +11,7 @@ Finance records actual receipts, payments, and executed transfers manually. Sour
 | `CashFund` | Scope (team, area, or central), double-entry ledger | Each scope records only its own entries; central income and expense use the fixed categories |
 | `LedgerEntry` | Fund, kind (income, expense, or transfer), category, amount, optional `SourceReference` | Transfers are neither income nor expense; a transfer creates linked entries in both ledgers after execution |
 | `AttributedCentralExpense` | Central entry, attributed team or area | Counts toward the attributed budget without changing its local cash balance |
-| `Budget` | Team or area, season, single total amount, revision history | Each revision needs a reason; unspent budget lapses at season end; each team and area fund returns its whole cash balance to central cash as a manual transfer ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)) |
+| `Budget` | Team or area, season, single total amount, revision history | Each revision needs a reason; unspent budget lapses at season end; at season closure, each team and area fund returns its whole cash balance to central cash as a manual transfer ([UC-023](../multisport-association/use-cases/UC-023-allocate-sports-season-budgets.md)) |
 | `FundingRequest` | Requesting team or area, amount, decision, rejection reason | Allowed only when the fund is depleted and the budget allows it; approval creates no ledger entry |
 | `Statement` | Fund, period, calculated balances and budget figures, unmatched transfers | Quarterly or on central request; reports unmatched transfers without correcting them |
 
